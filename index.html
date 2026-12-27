@@ -23,6 +23,7 @@ button:focus-visible{outline:3px solid var(--burg);outline-offset:2px}
 .seg button{min-height:40px;padding:0 13px;font-size:15px}
 @media(max-width:480px){.seg button{padding:0 9px}}
 .seg [aria-pressed=true]{background:var(--sage);color:#fff}
+.seg.mu{flex-wrap:wrap}.seg.mu button{flex:0 1 44px;min-width:44px;padding:0 6px}.seg.mu button:first-child{flex:0 0 auto;padding:0 10px}
 </style>
 <canvas id="c" aria-label="Vista 3D del piso"></canvas>
 <div class="top"><button id="lugar" title="Siguiente vista fija"><span id="lugarT"></span> ›</button><button id="prueba">Vuestro diseño</button><button id="sol" aria-label="Es de día. Ver de noche"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g class="s" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g><path class="l" fill="currentColor" d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/></svg></button><button id="nuevo">+ Mueble</button></div>
