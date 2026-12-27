@@ -25,7 +25,7 @@ button:focus-visible{outline:3px solid var(--burg);outline-offset:2px}[hidden]{d
 .fl i{width:16px;height:16px;border-radius:50%;border:3px solid #fff}
 #msg,#carga{position:fixed;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:8px 14px;max-width:88vw;width:max-content;text-align:center;pointer-events:none}
 #msg{bottom:226px}#carga{top:50%}#msg:empty{display:none}
-#pg{position:fixed;left:50%;top:76px;transform:translateX(-50%);width:min(440px,92vw);background:var(--paper);border-radius:16px;padding:16px;box-shadow:0 6px 30px #0006;z-index:5}#pg h2{margin:0 0 10px;font-size:20px}#pg p{margin:10px 0}#pg button{display:block;width:100%;background:var(--sage);color:#fff;margin:8px 0}#pg button:disabled{opacity:.55}#pg #gx{background:#e6dcc8;color:var(--ink)}
+#pg{position:fixed;left:50%;top:76px;transform:translateX(-50%);width:min(440px,92vw);background:var(--paper);border-radius:16px;padding:16px;box-shadow:0 6px 30px #0006;z-index:5}#pg h2{margin:0 0 10px;font-size:20px}#pg p{margin:10px 0}#pg button{display:block;width:100%;background:var(--sage);color:#fff;margin:8px 0}#pg button:disabled{opacity:.55}#pg h3{margin:14px 0 6px;font-size:17px}#nit{display:flex;gap:6px}#pg #nit button{margin:0;flex:1;background:#e6dcc8;color:var(--ink)}#pg #nit [aria-pressed=true]{background:var(--ink);color:#fff}.np{font-size:15px}#pg #gx{background:#e6dcc8;color:var(--ink)}
 @media(min-width:800px){#msg{bottom:92px}}
 @media(max-width:420px){.seg button{padding:0 11px;font-size:15px}.sol{padding:0 11px;font-size:15px}}
 </style>
@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--burg);outline-offset:2px}[hidden]{d
   <div class="seg" role="group" aria-label="Tipo de prueba"><button data-m="foto" aria-pressed="true">Fotos 360°</button><button data-m="libre" aria-pressed="false">Recorrido libre</button></div>
   <div style="display:flex;gap:8px"><button class="sol" id="noche" aria-pressed="false">Noche</button><button class="sol" id="gafas" hidden>Gafas</button><button class="sol" id="piso" hidden>Piso</button></div>
 </div>
-<section id="pg" hidden aria-label="Gafas"><h2>Ver con las gafas</h2><button id="gf">Fotos de 360°</button><button id="gl">Pasear en virtual</button><button id="ge">Encajar con el salón real</button><p>Fotos: el gatillo cambia de punto. Paseo: palanca izquierda para andar y derecha para girar. El encaje es el mismo que en el visor del piso: si ya lo hiciste allí, lo encuentra solo.</p><button id="gx">Cerrar</button></section>
+<section id="pg" hidden aria-label="Gafas"><h2>Ver con las gafas</h2><button id="gf">Fotos de 360°</button><button id="gl">Pasear en virtual</button><button id="ge">Encajar con el salón real</button><p>Fotos: el gatillo cambia de punto. Paseo: palanca izquierda para andar y derecha para girar. El encaje es el mismo que en el visor del piso: si ya lo hiciste allí, lo encuentra solo.</p><h3>Nitidez</h3><div id="nit" role="group" aria-label="Nitidez"></div><p class="np">Máxima, para mirar parado. Si se mueve a tirones, elige Media. El cambio vale al volver a entrar.</p><button id="gx">Cerrar</button></section>
 <div id="joy" hidden aria-hidden="true"><i></i></div>
 <div id="carga" role="status">Cargando…</div><div id="msg" role="status"></div>
 <nav class="bot" aria-label="Puntos de vista"><button data-p="salon">Salón</button><button data-p="sofa">Sofá</button><button data-p="cocina">Cocina</button></nav>
