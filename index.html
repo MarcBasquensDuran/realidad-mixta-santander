@@ -13,6 +13,7 @@ body{margin:0;background:#cfc3ae;color:var(--ink);font:16px/1.5 'Hanken Grotesk'
 button{font:inherit;font-weight:500;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;border-radius:10px;padding:0 14px}
 button:focus-visible{outline:3px solid var(--burg);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:420px){#cTop{gap:4px}#cTop button{padding:0 8px}#cAtras,#cRehacer,#cGira,#cFija,#cCorte{width:38px}}
 </style>
 </head>
 <body>
@@ -110,7 +111,8 @@ input[type=number],input[type=url]{width:100%;font:inherit;color:inherit;backgro
 #nuevo,#bE{background:var(--burg)!important;color:#fff}
 #obra{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:3}
 #cTop{position:fixed;left:0;right:0;top:0;padding:6px;display:flex;gap:5px;z-index:4;pointer-events:none}#cTop>*{pointer-events:auto}
-#cTop button{background:var(--paper);min-height:42px;padding:0 11px;font-size:15px;flex:none}#cTop button:disabled{opacity:.45}#cSalir{background:var(--burg)!important;color:#fff}#cAtras,#cRehacer,#cGira,#cCorte{font-size:20px;width:42px;padding:0!important;display:grid;place-items:center}#cCorte path{fill:none;stroke:currentColor;stroke-width:1.4}#cCorte[data-n] .h0,#cCorte[data-n='1'] .h1,#cCorte[data-n='2'] .h1,#cCorte[data-n='2'] .h2{fill:currentColor}
+#cTop button{background:var(--paper);min-height:42px;padding:0 11px;font-size:15px;flex:none}#cTop button:disabled{opacity:.45}#cSalir{background:var(--burg)!important;color:#fff}#cFija .ce,#cFija[aria-pressed=true] .ab{display:none}#cFija[aria-pressed=true] .ce{display:inline}#cTop #cFija[aria-pressed=true]{background:var(--burg);color:#fff}
+#cAtras,#cRehacer,#cGira,#cFija,#cCorte{font-size:20px;width:42px;padding:0!important;display:grid;place-items:center}#cCorte path{fill:none;stroke:currentColor;stroke-width:1.4}#cCorte[data-n] .h0,#cCorte[data-n='1'] .h1,#cCorte[data-n='2'] .h1,#cCorte[data-n='2'] .h2{fill:currentColor}
 #cNombre{position:absolute;left:8px;top:52px;max-width:60vw;background:#25291fa8;color:#fff;border-radius:6px;padding:1px 7px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none!important}
 #cPie{position:fixed;left:0;right:0;bottom:0;background:#f4eee2f8;z-index:4;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px #0003}
 #cPanel{max-height:min(38vh,360px);overflow:auto;padding:12px 14px 4px}#cPanel h3{margin:0 0 6px;font-size:18px}#cPanel p{margin:0 0 8px}#cPanel .fila{margin:8px 0}#cPanel .des{margin:4px -14px 6px;padding:0 14px 4px}#cPanel .des button{flex:none}
@@ -127,7 +129,7 @@ input[type=number],input[type=url]{width:100%;font:inherit;color:inherit;backgro
 </style>
 <canvas id="obra" hidden aria-label="Plano editable del piso"></canvas>
 <div id="con" hidden>
-<div id="cTop"><button id="cSalir">Salir</button><button id="cAtras" aria-label="Deshacer">↶</button><button id="cRehacer" aria-label="Rehacer">↷</button><button id="cVista">Plano</button><button id="cGira" aria-label="Girar la vista"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.8v4.4h-4.4"/></svg></button><button id="cCorte" aria-label="Altura de las paredes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="h0" d="M3 16h18v5H3z"/><path class="h1" d="M3 9.5h18V15H3z"/><path class="h2" d="M3 3h18v5.500H3z"/></svg></button><span id="cNombre"></span></div>
+<div id="cTop"><button id="cSalir">Salir</button><button id="cAtras" aria-label="Deshacer">↶</button><button id="cRehacer" aria-label="Rehacer">↷</button><button id="cVista">Plano</button><button id="cFija" aria-pressed="false" aria-label="Bloquear la vista de planta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path class="ab" d="M8 11V7a4 4 0 0 1 7.700-1.500"/><path class="ce" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button><button id="cGira" aria-label="Girar la vista"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.8v4.4h-4.4"/></svg></button><button id="cCorte" aria-label="Altura de las paredes"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="h0" d="M3 16h18v5H3z"/><path class="h1" d="M3 9.5h18V15H3z"/><path class="h2" d="M3 3h18v5.500H3z"/></svg></button><span id="cNombre"></span></div>
 <div id="cPie"><div id="cPanel"></div><div id="cTools" role="group" aria-label="Herramientas"></div></div>
 <input type="file" id="cArchivo" multiple hidden>
 </div>
